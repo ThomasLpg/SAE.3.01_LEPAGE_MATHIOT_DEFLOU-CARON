@@ -3,6 +3,8 @@ import java.util.ArrayList;
 
 public class Repertoire extends FileComposite {
 
+
+
     private ArrayList<FileComposite> arbo = new ArrayList<>();
 
     public Repertoire(File dir){
@@ -18,10 +20,14 @@ public class Repertoire extends FileComposite {
     }
 
     @Override
-    public String afficher() {
+    public String afficher(String s) {
         String ch = this.file.getName() + "\n";
         for (FileComposite f : this.arbo){
-            ch += "\t" + f.afficher();
+            if (f instanceof Repertoire){
+                ch += s + f.afficher(s + "\t");
+            } else {
+                ch += s + f.afficher(s) + "\n";
+            }
         }
         return ch;
     }

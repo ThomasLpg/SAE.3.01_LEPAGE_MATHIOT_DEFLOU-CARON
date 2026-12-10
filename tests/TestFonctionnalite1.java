@@ -1,4 +1,3 @@
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.io.File;
@@ -14,33 +13,31 @@ public class TestFonctionnalite1 {
     @Test
     public void testLectureRepertoireSimple(){
         // Initialisation
-        File chemin = new File("Sources");
+        File chemin = new File("tests/Iteration1/SousPackage/");
         FileComposite dossier = new Repertoire(chemin);
 
         // On récupère le résultat
-        String res = dossier.afficher();
+        String res = dossier.afficher("\t");
 
         // Vérification
-        assertEquals("Sources\n\tFichier.java\n\tFileComposite.java\n\tMain.java" +
-                "\n\tRepertoire.java\n", res);
+        assertEquals("SousPackage\n\tTest3.java\n\tTest4.java\n", res);
     }
 
     @Test
     public void testLectureRepertoireRecursive(){
         // Initialisation
-        File chemin = new File("Documents");
+        File chemin = new File("tests/Iteration1/");
         FileComposite dossier = new Repertoire(chemin);
 
         // On récupère le résultat
-        String res = dossier.afficher();
+        String res = dossier.afficher("\t");
 
         // Vérification
-        assertEquals("Documents\n\tIteration1\n\t" +
-                "Iteration2\n\t" +
-                "Iteration3\n\t" +
-                "Iteration4\n\t" +
-                "Iteration5\n\t" +
-                "Iteration6\n", res);
+        assertEquals("Iteration1\n\tSousPackage\n\t\t" +
+                "Test3.java\n\t\t" +
+                "Test4.java\n\t" +
+                "Test1.java\n\t" +
+                "Test2.java\n", res);
     }
 
 }
