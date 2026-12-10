@@ -10,4 +10,16 @@ public class Attribut {
         this.type = f.getType().getSimpleName();
         this.annotation = Modifier.toString(f.getModifiers());
     }
+
+    public String getNom() {
+        return nom;
+    }
+
+    public String getType() {
+        return type;
+    }
+
+    public String getAnnotation() {
+        return annotation;
+    }
 }
