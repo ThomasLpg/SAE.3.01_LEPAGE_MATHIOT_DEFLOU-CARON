@@ -6,7 +6,7 @@ public class Fichier extends FileComposite{
         this.file = f;
     }
     @Override
-    public void afficher() {
-        System.out.println("\t" + file.getName());
+    public String afficher() {
+        return file.getName() + "\n";
     }
 }

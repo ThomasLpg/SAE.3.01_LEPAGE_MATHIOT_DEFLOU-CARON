@@ -10,7 +10,7 @@ public class Repertoire extends FileComposite {
         File[] liste = dir.listFiles();
         for (File item : liste){
             if (item.isFile()){
-                arbo.add(new Fichier(item));
+                if (item.getName().endsWith(".java")) arbo.add(new Fichier(item));
             } else if (item.isDirectory()){
                 arbo.add(new Repertoire(item));
             }
@@ -18,10 +18,11 @@ public class Repertoire extends FileComposite {
     }
 
     @Override
-    public void afficher() {
-        System.out.println(this.file);
+    public String afficher() {
+        String ch = this.file.getName() + "\n";
         for (FileComposite f : this.arbo){
-            f.afficher();
+            ch += "\t" + f.afficher();
         }
+        return ch;
     }
 }

@@ -4,5 +4,5 @@ public abstract class FileComposite {
 
     protected File file;
 
-    public abstract void afficher();
+    public abstract String afficher();
 }
