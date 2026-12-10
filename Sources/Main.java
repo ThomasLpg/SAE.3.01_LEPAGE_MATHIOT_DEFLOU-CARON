@@ -4,7 +4,6 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.layout.*;
-import javafx.scene.paint.Color;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
 
@@ -43,14 +42,13 @@ public class Main extends Application {
         arboressence.getChildren().add(imorterPackage);
 
 
-
         BorderPane ui = new BorderPane();
         ui.setTop(navigation);
         ui.setLeft(arboressence);
 
         //La fenêtre prend 80% de la taille de l'écran
         Scene scene = new Scene(ui, largeurEcran * 0.8, hauteurEcran * 0.8);
-                stage.setTitle("MT²");
+        stage.setTitle("MT²");
         stage.setScene(scene);
         stage.show();
     }
