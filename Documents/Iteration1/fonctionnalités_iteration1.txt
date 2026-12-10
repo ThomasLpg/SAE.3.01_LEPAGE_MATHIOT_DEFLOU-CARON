@@ -1,3 +1,25 @@
 Itération 1 :
 
 Fonctionnalités:
+
+1. Afficher les fichiers java d'un package choisi
+    - Lire un package
+    - Lire les noms des fichier java du package
+    - Afficher les noms des des fichiers java
+
+MAXIME
+
+2. Récupérer les données d’un fichier java
+et les afficher en utilisant de l’introspection
+    - Récupérer le type de la classe(abstract, interface, …)
+    - les attributs
+    - le constructeurs
+    - les méthodes
+
+THEO
+
+3. Mise en place des composants graphique avec JavaFX
+    - Graphe de scène
+    - Code
+
+THOMAS
