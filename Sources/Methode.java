@@ -1,15 +1,12 @@
 import java.lang.reflect.*;
 import java.util.ArrayList;
 
-public class Methode{
-    private String nom;
-    private String annotation;
+public class Methode extends Constructeur{
     private ArrayList<String> parametres = new ArrayList<>();
     private String typeRetour;
 
-    public Methode(Method m){
-        this.nom = m.getName();
-        this.annotation = Modifier.toString(m.getModifiers());
+    public Methode(Constructor<?> constructor,Method m){
+        super(constructor);
         Class<?> [] para = m.getParameterTypes();
         for(Class<?> cl : para){
             this.parametres.add(cl.getSimpleName());
@@ -18,11 +15,11 @@ public class Methode{
     }
 
     public String getNom() {
-        return nom;
+        return super.getNom();
     }
 
     public String getAnnotation() {
-        return annotation;
+        return super.getAnnotation();
     }
 
     public ArrayList<String> getParametres() {

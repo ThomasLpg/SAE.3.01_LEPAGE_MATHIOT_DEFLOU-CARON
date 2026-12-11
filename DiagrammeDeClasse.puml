@@ -1,0 +1,105 @@
+@startuml
+interface Sujet {
++ void enregistrerObservateur(Observateur)
++ void suprimerObservateur(Observateur)
++ void notifierObservateur()
+}
+
+class Fichier {
+- String nom
+- ArrayList<Attribut> attributs
+- ArrayList<Methode> methodes
+- ArrayList<Constructeur> constructeurs
++ void setNom(String)
++ String afficher(String)
++ String getNom()
++ String getType()
+}
+
+
+class Constructeur {
+- String nom
+- String annotation
+- ArrayList<String> parametres
++ String getNom()
++ String getAnnotation()
++ ArrayList<String> getParametres()
+}
+
+
+class VueRepertoire {
++ void actualiser(Sujet)
+}
+
+class Repertoire {
+- ArrayList<FileComposite> arbo
++ String afficher(String)
+}
+
+
+class Methode {
+- ArrayList<String> parametres
+- String typeRetour
++ String getNom()
++ String getAnnotation()
++ ArrayList<String> getParametres()
++ String getTypeRetour()
+}
+
+
+class Attribut {
+- String nom
+- String type
+- String annotation
++ String getNom()
++ String getType()
++ String getAnnotation()
+}
+
+
+class Modele {
+- ArrayList<Observateur> observateurs
+- ArrayList<Fichier> listeClasse
+~ Repertoire repertoire
++ void ajouterClass()
++ void enregistrerObservateur(Observateur)
++ void suprimerObservateur(Observateur)
++ void notifierObservateur()
+}
+
+
+class Main {
++ {static} void main(String[])
++ void start(Stage)
+}
+
+class Launcher {
++ {static} void main(String[])
+}
+
+abstract class FileComposite {
+# File file
++ {abstract}String afficher(String)
+}
+
+
+interface Observateur {
++ void actualiser(Sujet)
+}
+
+class ControleurAjoutClasse {
+~ Modele mod
++ void handle(ActionEvent)
+}
+
+
+
+
+FileComposite <|-- Fichier
+Observateur <|.. VueRepertoire
+FileComposite <|-- Repertoire
+Constructeur <|-- Methode
+Sujet <|.. Modele
+javafx.application.Application <|-- Main
+javafx.event.EventHandler <|.. ControleurAjoutClasse
+@enduml

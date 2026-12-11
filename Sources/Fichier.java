@@ -1,8 +1,24 @@
 import java.io.File;
+import java.util.ArrayList;
 
 public class Fichier extends FileComposite{
+    private String nom;
+    private ArrayList<Attribut> attributs;
+    private ArrayList<Methode> methodes;
+    private ArrayList<Constructeur> constructeurs;
+
     public Fichier(File f){
         this.file = f;
+    }
+
+    public Fichier(){
+        this.attributs = new ArrayList<>();
+        this.methodes = new ArrayList<>();
+        this.constructeurs = new ArrayList<>();
+    }
+
+    public void setNom(String n){
+        this.nom = n;
     }
 
     @Override

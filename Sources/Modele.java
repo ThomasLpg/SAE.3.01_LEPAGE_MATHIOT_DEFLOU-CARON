@@ -1,17 +1,22 @@
+import java.io.File;
 import java.util.ArrayList;
 
 public class Modele implements Sujet{
     private ArrayList<Observateur> observateurs;
-
+    private ArrayList<Fichier> listeClasse;
     Repertoire repertoire;
 
     public Modele(Repertoire arbo) throws Exception {
         observateurs = new ArrayList<>();
+        listeClasse = new ArrayList<>();
         if (arbo!= null) this.repertoire = arbo;
         else throw new Exception("Repertoire inéxistant");
     }
 
-
+    //Finir à l'itération 6
+    public void ajouterClass(){
+        listeClasse.add(new Fichier());
+    }
 
     @Override
     public void enregistrerObservateur(Observateur o) {

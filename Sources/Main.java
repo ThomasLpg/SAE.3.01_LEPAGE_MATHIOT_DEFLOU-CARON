@@ -41,7 +41,6 @@ public class Main extends Application {
         arboressence.setMinWidth(largeurEcran * 0.15);
         arboressence.getChildren().add(imorterPackage);
 
-
         BorderPane ui = new BorderPane();
         ui.setTop(navigation);
         ui.setLeft(arboressence);
