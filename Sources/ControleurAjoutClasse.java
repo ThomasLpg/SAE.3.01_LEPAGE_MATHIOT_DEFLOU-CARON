@@ -13,7 +13,7 @@ public class ControleurAjoutClasse implements EventHandler<ActionEvent> {
     public void handle(ActionEvent actionEvent) {
         Button btn = (Button) actionEvent.getSource();
         if(btn.getText().equals("Ajouter une classe")){
-
+            System.out.println("Ajout d'une classe vide");
         }
     }
 }

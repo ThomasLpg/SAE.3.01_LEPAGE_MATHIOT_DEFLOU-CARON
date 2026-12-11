@@ -10,13 +10,17 @@ public class Repertoire extends FileComposite {
     public Repertoire(File dir){
         this.file = dir;
         File[] liste = dir.listFiles();
-        for (File item : liste){
-            if (item.isFile()){
-                if (item.getName().endsWith(".java")) arbo.add(new Fichier(item));
-            } else if (item.isDirectory()){
-                arbo.add(new Repertoire(item));
+        if(liste!=null){
+            for (File item : liste){
+                if (item.isFile()){
+                    if (item.getName().endsWith(".java"))
+                        arbo.add(new Fichier(item));
+                } else if (item.isDirectory()){
+                    arbo.add(new Repertoire(item));
+                }
             }
         }
+
     }
 
     @Override

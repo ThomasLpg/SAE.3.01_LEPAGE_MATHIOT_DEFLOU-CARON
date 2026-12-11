@@ -7,6 +7,8 @@ import javafx.scene.layout.*;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
 
+import java.io.File;
+
 import static javafx.application.Application.launch;
 
 public class Main extends Application {
@@ -14,14 +16,20 @@ public class Main extends Application {
         launch(args);
     }
 
-
     @Override
     public void start(Stage stage) throws Exception {
+        stage.show();
+
+        File chemin = new File("/Sources");
+        FileComposite dossier = new Repertoire(chemin);
+        Modele modele = new Modele(dossier);
+
         double largeurEcran = Screen.getPrimary().getVisualBounds().getWidth();
         double hauteurEcran = Screen.getPrimary().getVisualBounds().getHeight();
 
         Button newProject = new Button("Nouveau Projet");
         Button addClass = new Button("Ajouter une classe");
+        addClass.setOnAction(new ControleurAjoutClasse(modele));
 
         ComboBox<String> export = new ComboBox<>();
         export.setValue("Exporter");
@@ -49,6 +57,6 @@ public class Main extends Application {
         Scene scene = new Scene(ui, largeurEcran * 0.8, hauteurEcran * 0.8);
         stage.setTitle("MT²");
         stage.setScene(scene);
-        stage.show();
+
     }
 }
