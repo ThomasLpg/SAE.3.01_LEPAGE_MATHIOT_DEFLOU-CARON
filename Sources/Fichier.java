@@ -1,24 +1,36 @@
 import java.io.File;
+import java.lang.reflect.*;
 import java.util.ArrayList;
 
 public class Fichier extends FileComposite{
-    private String nom;
-    private ArrayList<Attribut> attributs;
-    private ArrayList<Methode> methodes;
-    private ArrayList<Constructeur> constructeurs;
+    private ArrayList<Field> attributs;
+    private ArrayList<Method> methodes;
+    private ArrayList<Constructor<?>> constructeurs;
 
     public Fichier(File f){
+        attributs = new ArrayList<>();
+        methodes = new ArrayList<>();
+        constructeurs = new ArrayList<>();
         this.file = f;
     }
 
-    public Fichier(){
-        this.attributs = new ArrayList<>();
-        this.methodes = new ArrayList<>();
-        this.constructeurs = new ArrayList<>();
+    public void ajoutAttribut(Field[] f){
+        for(Field field : f){
+            attributs.add(field);
+        }
+
     }
 
-    public void setNom(String n){
-        this.nom = n;
+    public void ajoutMethode(Method[] m){
+        for(Method methode : m){
+            methodes.add(methode);
+        }
+    }
+
+    public void ajoutConstructeur(Constructor<?>[] c){
+        for(Constructor<?> constructeur : c){
+            constructeurs.add(constructeur);
+        }
     }
 
     @Override

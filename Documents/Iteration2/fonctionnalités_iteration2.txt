@@ -1,3 +1,16 @@
 Itération 2 :
 
 Fonctionnalités:
+
+1. Afficher l'arborescence (JavaFX) dans un modèle MVC
+THOMAS
+
+2. Récupérer les relations entre classes d’un package JAVA en
+utilisant l’introspection
+THEO
+
+3. Déplacer les classes sur l’écran, afficher
+MAXIME
+
+4. Masquer certaines classes ou méthodes
+A PRECISER

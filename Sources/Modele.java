@@ -13,11 +13,6 @@ public class Modele implements Sujet{
         else throw new Exception("Repertoire inéxistant");
     }
 
-    //Finir à l'itération 6
-    public void ajouterClass(){
-        listeClasse.add(new Fichier());
-    }
-
     @Override
     public void enregistrerObservateur(Observateur o) {
         this.observateurs.add(o);

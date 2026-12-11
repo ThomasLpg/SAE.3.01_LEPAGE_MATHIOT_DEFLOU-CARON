@@ -6,10 +6,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class TestFonctionnalite1 {
 
-
-
-
-
     @Test
     public void testLectureRepertoireSimple(){
         // Initialisation

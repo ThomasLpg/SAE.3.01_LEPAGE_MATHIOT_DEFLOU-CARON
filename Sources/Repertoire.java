@@ -2,9 +2,6 @@ import java.io.File;
 import java.util.ArrayList;
 
 public class Repertoire extends FileComposite {
-
-
-
     private ArrayList<FileComposite> arbo = new ArrayList<>();
 
     public Repertoire(File dir){
@@ -34,5 +31,9 @@ public class Repertoire extends FileComposite {
             }
         }
         return ch;
+    }
+
+    public ArrayList<FileComposite> getArbo() {
+        return arbo;
     }
 }
