@@ -1,3 +1,6 @@
+import DiagrammeDeClasse.ControleurImport;
+import DiagrammeDeClasse.Modele;
+import DiagrammeDeClasse.VueRepertoire;
 import javafx.application.Application;
 import javafx.geometry.Insets;
 import javafx.scene.Scene;
@@ -6,8 +9,6 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.layout.*;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
-
-import java.io.File;
 
 import static javafx.application.Application.launch;
 
@@ -19,17 +20,15 @@ public class Main extends Application {
     @Override
     public void start(Stage stage) throws Exception {
         stage.show();
+        Modele modele = new Modele();
 
-        File chemin = new File("/Sources");
-        FileComposite dossier = new Repertoire(chemin);
-        Modele modele = new Modele(dossier);
+        ControleurImport controleurImport = new ControleurImport(modele);
 
         double largeurEcran = Screen.getPrimary().getVisualBounds().getWidth();
         double hauteurEcran = Screen.getPrimary().getVisualBounds().getHeight();
 
         Button newProject = new Button("Nouveau Projet");
         Button addClass = new Button("Ajouter une classe");
-        addClass.setOnAction(new ControleurAjoutClasse(modele));
 
         ComboBox<String> export = new ComboBox<>();
         export.setValue("Exporter");
@@ -37,17 +36,25 @@ public class Main extends Application {
         export.getItems().add("PlantUML");
 
         HBox navigation = new HBox();
+
         navigation.getChildren().addAll(newProject, export, addClass);
         navigation.setPadding(new Insets(10));
         navigation.setStyle("-fx-border-color: black;-fx-border-width: 2;");
         navigation.setSpacing(largeurEcran * 0.025);
 
-        Button imorterPackage = new Button("Importer");
+
         VBox arboressence = new VBox();
+
+        Button imorterPackage = new Button("Importer");
+        imorterPackage.setOnAction(controleurImport);
+        VueRepertoire vueRepertoire = new VueRepertoire();
+
+        modele.enregistrerObservateur(vueRepertoire);
+
         arboressence.setStyle("-fx-border-color: black;-fx-border-width: 0 2 2 2;");
         arboressence.setPadding(new Insets(10));
         arboressence.setMinWidth(largeurEcran * 0.15);
-        arboressence.getChildren().add(imorterPackage);
+        arboressence.getChildren().addAll(imorterPackage);
 
         BorderPane ui = new BorderPane();
         ui.setTop(navigation);

@@ -1,3 +1,5 @@
+package DiagrammeDeClasse;
+
 import java.io.File;
 import java.lang.reflect.*;
 import java.util.ArrayList;
@@ -5,7 +7,7 @@ import java.util.ArrayList;
 public class Fichier extends FileComposite{
     private ArrayList<Field> attributs;
     private ArrayList<Method> methodes;
-    private ArrayList<Constructor<?>> constructeurs;
+        private ArrayList<Constructor<?>> constructeurs;
 
     public Fichier(File f){
         attributs = new ArrayList<>();
@@ -38,19 +40,27 @@ public class Fichier extends FileComposite{
         return this.file.getName();
     }
 
+    @Override
     public String getNom(){
         String nom = this.file.getName();
-        // Permet de retirer le .java à la fin du nom
-        return nom.substring(0, nom.length()-5);
+        return nom.substring(0, nom.length()-6);
 
     }
 
-    public String getType(){
-        // On récupère le fichier class du fichier .java actuel
-        Class<?> c = this.file.getClass();
-        if (c.isInterface()){
-            return "I";
-        }
-        return "C";
+    public ArrayList<Field> getAttributs() {
+        return attributs;
+    }
+
+    public ArrayList<Method> getMethodes() {
+        return methodes;
+    }
+
+    public ArrayList<Constructor<?>> getConstructeurs() {
+        return constructeurs;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        return ((Fichier) obj).getNom().equals(this.getNom()) && ((Fichier) obj).getAttributs().equals(this.attributs) && ((Fichier) obj).getMethodes().equals(this.methodes) && ((Fichier) obj).getConstructeurs().equals(this.constructeurs) ;
     }
 }
