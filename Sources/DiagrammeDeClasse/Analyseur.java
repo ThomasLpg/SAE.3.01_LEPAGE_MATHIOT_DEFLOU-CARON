@@ -39,9 +39,7 @@ public class Analyseur {
 
                 analyser((Repertoire) file , sousPackage, recurslisteClasse);
             }
-
         }
         return recurslisteClasse;
-
     }
 }
