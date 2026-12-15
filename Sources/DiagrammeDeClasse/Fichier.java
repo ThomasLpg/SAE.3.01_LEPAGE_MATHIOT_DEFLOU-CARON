@@ -7,7 +7,7 @@ import java.util.ArrayList;
 public class Fichier extends FileComposite{
     private ArrayList<Field> attributs;
     private ArrayList<Method> methodes;
-        private ArrayList<Constructor<?>> constructeurs;
+    private ArrayList<Constructor<?>> constructeurs;
 
     public Fichier(File f){
         attributs = new ArrayList<>();
