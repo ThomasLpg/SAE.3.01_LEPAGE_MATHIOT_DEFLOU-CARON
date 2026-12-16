@@ -9,7 +9,7 @@ public class Modele implements Sujet{
     private Analyseur analy;
     private ArrayList<Observateur> observateurs;
     private Repertoire repertoire;
-    private Fichier fichier;
+    private Fichier fichierCourant;
 
     public Modele() throws Exception {
         this.observateurs = new ArrayList<>();
@@ -17,18 +17,18 @@ public class Modele implements Sujet{
     }
 
     public boolean aFichier(){
-        return this.fichier == null;
+        return this.fichierCourant == null;
     }
 
     public void ajouterVueFichier(double x, double y){
 
-        this.fichier.afficherVue();
+        this.fichierCourant.afficherVue();
 
         this.notifierObservateur();
     }
 
     public Fichier getFichier(){
-        return this.fichier;
+        return this.fichierCourant;
     }
     public void chargerPackage() throws Exception {
         if(this.cheminPackage == null){
@@ -58,6 +58,14 @@ public class Modele implements Sujet{
 
     public Repertoire getRepertoire() {
         return repertoire;
+    }
+
+    public void setFichierCourant(Fichier f) {
+        this.fichierCourant = f;
+    }
+
+    public Fichier getFichierCourant() {
+        return fichierCourant;
     }
 
     @Override
