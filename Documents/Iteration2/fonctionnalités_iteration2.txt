@@ -9,7 +9,7 @@ THOMAS
 utilisant l’introspection
 THEO
 
-3. Déplacer les classes sur l’écran, afficher
+3. Déplacer les classes sur l’écran, afficher la class
 MAXIME
 
 4. Masquer certaines classes ou méthodes
