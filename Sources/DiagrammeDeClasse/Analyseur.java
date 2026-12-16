@@ -1,16 +1,17 @@
 package DiagrammeDeClasse;
 
-import java.lang.reflect.*;
+import java.lang.reflect.Field;
 import java.util.ArrayList;
 
 public class Analyseur {
 
-    public ArrayList<Class<?>> analyser(Repertoire dir, String packg, ArrayList<Class<?>> recurslisteClasse) {
+    public ArrayList<Class<?>> analyser(Repertoire dir, String packg, ArrayList<Class<?>> recurslisteClasse){
         String prefixePackage;
         if (packg == null) prefixePackage = "";
         else prefixePackage = packg;
+
         for (FileComposite file : dir.getArbo()) {
-            if (file instanceof Fichier) {
+            if(file instanceof Fichier){
                 String maClasse = ((Fichier) file).getNom();
                 String nomComplet;
                 if (prefixePackage.isEmpty()) nomComplet = maClasse;
@@ -36,19 +37,20 @@ public class Analyseur {
                 } catch (ClassNotFoundException e) {
                     System.err.println("Classe introuvable : " + nomComplet);
                 }
-            } else if (file instanceof Repertoire) {
+            }
+            else if(file instanceof Repertoire){
                 String nomDossier = ((Repertoire) file).getNom();
                 String sousPackage;
-                if (prefixePackage.isEmpty()) sousPackage = nomDossier;
+                if(prefixePackage.isEmpty()) sousPackage = nomDossier;
                 else sousPackage = prefixePackage + "." + nomDossier;
 
                 //System.out.println("Package : " + sousPackage);
 
-                analyser((Repertoire) file, sousPackage, recurslisteClasse);
+                analyser((Repertoire) file , sousPackage, recurslisteClasse);
             }
+
         }
         analyserAssociation(dir, recurslisteClasse);
-
         return recurslisteClasse;
     }
 

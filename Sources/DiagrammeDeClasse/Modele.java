@@ -19,6 +19,7 @@ public class Modele implements Sujet{
         if(this.cheminPackage == null){
             throw new Exception("Package inéxistant");
         }
+        // File doit être un directory ici
         repertoire = new Repertoire(new File(this.cheminPackage));
 
         ArrayList<Class<?>> classes = new ArrayList<>() ;
