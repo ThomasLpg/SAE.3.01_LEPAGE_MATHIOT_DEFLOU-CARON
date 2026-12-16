@@ -41,6 +41,10 @@ public class Modele implements Sujet{
         return arborescence;
     }
 
+    public Repertoire getRepertoire() {
+        return repertoire;
+    }
+
     @Override
     public void enregistrerObservateur(Observateur o) {
         this.observateurs.add(o);

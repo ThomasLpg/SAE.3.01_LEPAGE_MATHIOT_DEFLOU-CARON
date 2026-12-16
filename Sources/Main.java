@@ -44,17 +44,24 @@ public class Main extends Application {
 
 
         VBox arboressence = new VBox();
+        arboressence.setSpacing(hauteurEcran * 0.025);
 
         Button imorterPackage = new Button("Importer");
         imorterPackage.setOnAction(controleurImport);
+
         VueRepertoire vueRepertoire = new VueRepertoire();
 
+        vueRepertoire.setMaxWidth(largeurEcran * 0.2);
+        arboressence.getChildren().addAll(imorterPackage, vueRepertoire);
+
         modele.enregistrerObservateur(vueRepertoire);
+
+
+
 
         arboressence.setStyle("-fx-border-color: black;-fx-border-width: 0 2 2 2;");
         arboressence.setPadding(new Insets(10));
         arboressence.setMinWidth(largeurEcran * 0.15);
-        arboressence.getChildren().addAll(imorterPackage);
 
         BorderPane ui = new BorderPane();
         ui.setTop(navigation);
