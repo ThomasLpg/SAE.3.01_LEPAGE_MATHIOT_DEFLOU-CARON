@@ -89,11 +89,13 @@ public class Fichier extends FileComposite{
         return ((Fichier) obj).getNom().equals(this.getNom()) && ((Fichier) obj).getAttributs().equals(this.attributs) && ((Fichier) obj).getMethodes().equals(this.methodes) && ((Fichier) obj).getConstructeurs().equals(this.constructeurs) ;
     }
 
-    public void afficherVue(){
-
-    }
 
     public double[] getCoordonnees(){
         return new double[]{this.x, this.y};
+    }
+
+    public void setCoordonnees(double x, double y){
+        this.x = x;
+        this.y = y;
     }
 }

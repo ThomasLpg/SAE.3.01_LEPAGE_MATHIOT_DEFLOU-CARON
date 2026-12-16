@@ -1,8 +1,4 @@
-import DiagrammeDeClasse.ControleurDir;
-import DiagrammeDeClasse.ControleurDrag;
-import DiagrammeDeClasse.ControleurImport;
-import DiagrammeDeClasse.Modele;
-import DiagrammeDeClasse.VueRepertoire;
+import DiagrammeDeClasse.*;
 import javafx.application.Application;
 import javafx.geometry.Insets;
 import javafx.scene.Scene;
@@ -26,6 +22,7 @@ public class Main extends Application {
 
         ControleurImport controleurImport = new ControleurImport(modele);
         ControleurDir controleurDir = new ControleurDir(modele);
+        ControleurDrag controleurDrag = new ControleurDrag(modele);
 
         double largeurEcran = Screen.getPrimary().getVisualBounds().getWidth();
         double hauteurEcran = Screen.getPrimary().getVisualBounds().getHeight();
@@ -49,23 +46,22 @@ public class Main extends Application {
         VBox arboressence = new VBox();
         arboressence.setSpacing(hauteurEcran * 0.025);
 
-        Button imorterPackage = new Button("Importer");
-        imorterPackage.setOnAction(controleurImport);
+        Button importerPackage = new Button("Importer");
+        importerPackage.setOnAction(controleurImport);
 
         VueRepertoire vueRepertoire = new VueRepertoire();
         vueRepertoire.setOnMouseClicked(controleurDir);
 
         vueRepertoire.setMaxWidth(largeurEcran * 0.2);
-        arboressence.getChildren().addAll(imorterPackage, vueRepertoire);
+        arboressence.getChildren().addAll(importerPackage, vueRepertoire);
 
         modele.enregistrerObservateur(vueRepertoire);
 
 
         // Drag
-        ControleurDrag controleurDrag = new ControleurDrag(modele);
-        StackPane zoneDiagramme = new StackPane();
-        zoneDiagramme.setOnMouseReleased(controleurDrag);
-
+        VueDiagramme vueDiagramme = new VueDiagramme();
+        vueDiagramme.setOnMouseClicked(controleurDrag);
+        modele.enregistrerObservateur(vueDiagramme);
 
         arboressence.setStyle("-fx-border-color: black;-fx-border-width: 0 2 2 2;");
         arboressence.setPadding(new Insets(10));
@@ -75,7 +71,7 @@ public class Main extends Application {
         BorderPane ui = new BorderPane();
         ui.setTop(navigation);
         ui.setLeft(arboressence);
-        ui.setCenter(zoneDiagramme);
+        ui.setCenter(vueDiagramme);
 
         //La fenêtre prend 80% de la taille de l'écran
         Scene scene = new Scene(ui, largeurEcran * 0.8, hauteurEcran * 0.8);

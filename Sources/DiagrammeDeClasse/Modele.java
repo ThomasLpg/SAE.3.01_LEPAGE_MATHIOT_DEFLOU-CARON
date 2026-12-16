@@ -17,13 +17,11 @@ public class Modele implements Sujet{
     }
 
     public boolean aFichier(){
-        return this.fichierCourant == null;
+        return this.fichierCourant != null;
     }
 
     public void ajouterVueFichier(double x, double y){
-
-        this.fichierCourant.afficherVue();
-
+        this.fichierCourant.setCoordonnees(x, y);
         this.notifierObservateur();
     }
 

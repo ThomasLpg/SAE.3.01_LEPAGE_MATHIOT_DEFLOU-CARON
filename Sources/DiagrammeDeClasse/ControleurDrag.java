@@ -1,8 +1,11 @@
 package DiagrammeDeClasse;
 
-import javafx.event.ActionEvent;
+import javafx.event.Event;
 import javafx.event.EventHandler;
+import javafx.scene.input.DragEvent;
+import javafx.scene.input.MouseDragEvent;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.Pane;
 
 public class ControleurDrag implements EventHandler<MouseEvent> {
     private Modele mod;
@@ -12,12 +15,15 @@ public class ControleurDrag implements EventHandler<MouseEvent> {
     }
 
     @Override
-    public void handle(MouseEvent mouseEvent) {
-        boolean rls = mouseEvent.isDragDetect();
-        if ((rls) && (this.mod.aFichier())){
-            double x = mouseEvent.getSceneX();
-            double y = mouseEvent.getSceneY();
-            this.mod.ajouterVueFichier(x, y);
+    public void handle(MouseEvent clic) {
+
+        if (clic.getSource() instanceof Pane){
+            if ((this.mod.aFichier())){
+                double x = clic.getSceneX();
+                double y = clic.getSceneY();
+                this.mod.ajouterVueFichier(x, y);
+                this.mod.setFichierCourant(null);
+            }
         }
     }
 }

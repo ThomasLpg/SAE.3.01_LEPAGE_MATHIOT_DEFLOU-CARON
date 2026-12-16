@@ -2,12 +2,12 @@ package DiagrammeDeClasse;
 
 import javafx.scene.layout.Background;
 import javafx.scene.layout.Border;
-import javafx.scene.layout.StackPane;
+import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Text;
 
-public class VueDiagramme extends StackPane implements Observateur {
+public class VueDiagramme extends Pane implements Observateur {
     @Override
     public void actualiser(Sujet s) {
         Modele m = (Modele) s;
