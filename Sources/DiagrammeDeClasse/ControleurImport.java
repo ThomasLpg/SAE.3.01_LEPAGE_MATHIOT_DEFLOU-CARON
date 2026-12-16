@@ -20,7 +20,7 @@ public class ControleurImport implements EventHandler<ActionEvent> {
             try {
                 this.mod.chargerPackage();
             } catch (Exception e) {
-                throw new RuntimeException(e);
+                e.getMessage();
             }
         }
     }

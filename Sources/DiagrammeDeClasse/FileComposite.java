@@ -8,4 +8,7 @@ public abstract class FileComposite {
     public String getNom(){
         return this.file.getName();
     }
+    public String toString(){
+        return this.getNom();
+    }
 }
