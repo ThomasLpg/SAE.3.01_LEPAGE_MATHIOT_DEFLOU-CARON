@@ -1,3 +1,4 @@
+import DiagrammeDeClasse.ControleurDir;
 import DiagrammeDeClasse.ControleurImport;
 import DiagrammeDeClasse.Modele;
 import DiagrammeDeClasse.VueRepertoire;
@@ -23,6 +24,7 @@ public class Main extends Application {
         Modele modele = new Modele();
 
         ControleurImport controleurImport = new ControleurImport(modele);
+        ControleurDir controleurDir = new ControleurDir(modele);
 
         double largeurEcran = Screen.getPrimary().getVisualBounds().getWidth();
         double hauteurEcran = Screen.getPrimary().getVisualBounds().getHeight();
@@ -50,6 +52,7 @@ public class Main extends Application {
         imorterPackage.setOnAction(controleurImport);
 
         VueRepertoire vueRepertoire = new VueRepertoire();
+        vueRepertoire.setOnMouseClicked(controleurDir);
 
         vueRepertoire.setMaxWidth(largeurEcran * 0.2);
         arboressence.getChildren().addAll(imorterPackage, vueRepertoire);

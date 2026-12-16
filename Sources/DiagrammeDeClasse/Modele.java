@@ -9,6 +9,7 @@ public class Modele implements Sujet{
     private Analyseur analy;
     private ArrayList<Observateur> observateurs;
     private Repertoire repertoire;
+    private Fichier fichierCourant;
 
     public Modele() throws Exception {
         this.observateurs = new ArrayList<>();
@@ -43,6 +44,14 @@ public class Modele implements Sujet{
 
     public Repertoire getRepertoire() {
         return repertoire;
+    }
+
+    public void setFichierCourant(Fichier f) {
+        this.fichierCourant = f;
+    }
+
+    public Fichier getFichierCourant() {
+        return fichierCourant;
     }
 
     @Override
