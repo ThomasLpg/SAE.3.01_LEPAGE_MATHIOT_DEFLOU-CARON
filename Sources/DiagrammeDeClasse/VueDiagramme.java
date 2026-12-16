@@ -19,6 +19,7 @@ public class VueDiagramme extends Pane implements Observateur {
         vb.getChildren().add(nomFichier);
         vb.setBackground(Background.fill(Color.BEIGE));
         vb.setBorder(Border.stroke(Color.BLACK));
+
         vb.setLayoutX(coo[0]);
         vb.setLayoutY(coo[1]);
         this.getChildren().add(vb);

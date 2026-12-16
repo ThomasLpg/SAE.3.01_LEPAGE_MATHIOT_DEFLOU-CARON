@@ -19,8 +19,8 @@ public class ControleurDrag implements EventHandler<MouseEvent> {
 
         if (clic.getSource() instanceof Pane){
             if ((this.mod.aFichier())){
-                double x = clic.getSceneX();
-                double y = clic.getSceneY();
+                double x = clic.getX();
+                double y = clic.getY();
                 this.mod.ajouterVueFichier(x, y);
                 this.mod.setFichierCourant(null);
             }
