@@ -1,4 +1,5 @@
 import DiagrammeDeClasse.ControleurDir;
+import DiagrammeDeClasse.ControleurDrag;
 import DiagrammeDeClasse.ControleurImport;
 import DiagrammeDeClasse.Modele;
 import DiagrammeDeClasse.VueRepertoire;
@@ -60,15 +61,21 @@ public class Main extends Application {
         modele.enregistrerObservateur(vueRepertoire);
 
 
+        // Drag
+        ControleurDrag controleurDrag = new ControleurDrag(modele);
+        StackPane zoneDiagramme = new StackPane();
+        zoneDiagramme.setOnMouseReleased(controleurDrag);
 
 
         arboressence.setStyle("-fx-border-color: black;-fx-border-width: 0 2 2 2;");
         arboressence.setPadding(new Insets(10));
         arboressence.setMinWidth(largeurEcran * 0.15);
 
+        // Paneau general
         BorderPane ui = new BorderPane();
         ui.setTop(navigation);
         ui.setLeft(arboressence);
+        ui.setCenter(zoneDiagramme);
 
         //La fenêtre prend 80% de la taille de l'écran
         Scene scene = new Scene(ui, largeurEcran * 0.8, hauteurEcran * 0.8);

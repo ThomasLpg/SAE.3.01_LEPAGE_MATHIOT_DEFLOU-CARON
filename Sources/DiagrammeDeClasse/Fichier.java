@@ -11,6 +11,7 @@ public class Fichier extends FileComposite{
     private Class<?> classeMere;
     private ArrayList<Class<?>> interfaces;
     private ArrayList<Class<?>> associations;
+    private double x, y;
 
     public Fichier(File f){
         attributs = new ArrayList<>();
@@ -86,5 +87,13 @@ public class Fichier extends FileComposite{
     @Override
     public boolean equals(Object obj) {
         return ((Fichier) obj).getNom().equals(this.getNom()) && ((Fichier) obj).getAttributs().equals(this.attributs) && ((Fichier) obj).getMethodes().equals(this.methodes) && ((Fichier) obj).getConstructeurs().equals(this.constructeurs) ;
+    }
+
+    public void afficherVue(){
+
+    }
+
+    public double[] getCoordonnees(){
+        return new double[]{this.x, this.y};
     }
 }

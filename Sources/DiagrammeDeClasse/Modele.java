@@ -16,6 +16,20 @@ public class Modele implements Sujet{
         this.analy = new Analyseur();
     }
 
+    public boolean aFichier(){
+        return this.fichierCourant == null;
+    }
+
+    public void ajouterVueFichier(double x, double y){
+
+        this.fichierCourant.afficherVue();
+
+        this.notifierObservateur();
+    }
+
+    public Fichier getFichier(){
+        return this.fichierCourant;
+    }
     public void chargerPackage() throws Exception {
         if(this.cheminPackage == null){
             throw new Exception("Package inéxistant");
