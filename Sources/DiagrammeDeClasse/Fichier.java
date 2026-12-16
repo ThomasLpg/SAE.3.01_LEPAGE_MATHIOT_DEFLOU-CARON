@@ -7,12 +7,18 @@ import java.util.ArrayList;
 public class Fichier extends FileComposite{
     private ArrayList<Field> attributs;
     private ArrayList<Method> methodes;
-        private ArrayList<Constructor<?>> constructeurs;
+    private ArrayList<Constructor<?>> constructeurs;
+    private Class<?> classeMere;
+    private ArrayList<Class<?>> interfaces;
+    private ArrayList<Class<?>> associations;
 
     public Fichier(File f){
         attributs = new ArrayList<>();
         methodes = new ArrayList<>();
         constructeurs = new ArrayList<>();
+        classeMere = null;
+        interfaces = new ArrayList<>();
+        associations = new ArrayList<>();
         this.file = f;
     }
 
@@ -34,6 +40,18 @@ public class Fichier extends FileComposite{
             constructeurs.add(constructeur);
         }
     }
+
+    public void ajoutInterfaces(Class<?>[] c){
+        for(Class<?> interf : c){
+            interfaces.add(interf);
+        }
+    }
+
+    public void ajoutAssociation(Class<?> c){
+            associations.add(c);
+    }
+
+    public void setClasseMere(Class<?> classeMere) {this.classeMere = classeMere;}
 
     @Override
     public String afficher(String s) {
@@ -58,6 +76,12 @@ public class Fichier extends FileComposite{
     public ArrayList<Constructor<?>> getConstructeurs() {
         return constructeurs;
     }
+
+    public Class<?> getClasseMere() {return classeMere;}
+
+    public ArrayList<Class<?>> getInterfaces() {return interfaces;}
+
+    public ArrayList<Class<?>> getAssociations() {return associations;}
 
     @Override
     public boolean equals(Object obj) {

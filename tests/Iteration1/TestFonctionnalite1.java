@@ -1,3 +1,5 @@
+package Iteration1;
+
 import DiagrammeDeClasse.FileComposite;
 import DiagrammeDeClasse.Repertoire;
 import org.junit.jupiter.api.Test;
@@ -35,7 +37,9 @@ public class TestFonctionnalite1 {
                 "Test3\n\t\t" +
                 "Test4\n\t" +
                 "Test1\n\t" +
-                "Test2\n", res);
+                "Test2\n\t" +
+                "TestFonctionnalite1\n\t" +
+                "TestFonctionnalite2\n", res);
     }
 
 }

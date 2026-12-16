@@ -1,3 +1,5 @@
+package Iteration1;
+
 import DiagrammeDeClasse.Analyseur;
 import DiagrammeDeClasse.Fichier;
 import DiagrammeDeClasse.Repertoire;
@@ -20,7 +22,7 @@ public class TestFonctionnalite2 {
     @BeforeEach
     public void init(){
         classes  = new ArrayList<>() ;
-        analy.analyser(dir, "Iteration1", classes);
+        classes = analy.analyser(dir, "Iteration1", classes);
     }
 
     @Test
