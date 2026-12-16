@@ -4,7 +4,6 @@ import java.lang.reflect.Field;
 import java.util.ArrayList;
 
 public class Analyseur {
-
     public ArrayList<Class<?>> analyser(Repertoire dir, String packg, ArrayList<Class<?>> recurslisteClasse){
         String prefixePackage;
         if (packg == null) prefixePackage = "";

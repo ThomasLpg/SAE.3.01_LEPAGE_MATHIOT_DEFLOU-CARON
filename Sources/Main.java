@@ -23,7 +23,6 @@ public class Main extends Application {
         Modele modele = new Modele();
 
         ControleurImport controleurImport = new ControleurImport(modele);
-
         double largeurEcran = Screen.getPrimary().getVisualBounds().getWidth();
         double hauteurEcran = Screen.getPrimary().getVisualBounds().getHeight();
 

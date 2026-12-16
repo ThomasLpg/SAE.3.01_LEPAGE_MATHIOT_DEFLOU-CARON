@@ -9,12 +9,27 @@ public class Modele implements Sujet{
     private Analyseur analy;
     private ArrayList<Observateur> observateurs;
     private Repertoire repertoire;
+    private Fichier fichier;
 
     public Modele() throws Exception {
         this.observateurs = new ArrayList<>();
         this.analy = new Analyseur();
     }
 
+    public boolean aFichier(){
+        return this.fichier == null;
+    }
+
+    public void ajouterVueFichier(double x, double y){
+
+        this.fichier.afficherVue();
+
+        this.notifierObservateur();
+    }
+
+    public Fichier getFichier(){
+        return this.fichier;
+    }
     public void chargerPackage() throws Exception {
         if(this.cheminPackage == null){
             throw new Exception("Package inéxistant");
