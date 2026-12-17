@@ -17,14 +17,17 @@ public class ControleurDir implements EventHandler<MouseEvent> {
         if(mouseEvent.getSource() instanceof TreeView<?> treeView){
             TreeItem<FileComposite> itemSelect = (TreeItem<FileComposite>) treeView.getSelectionModel().getSelectedItem();
 
-            if(itemSelect.getValue() instanceof Fichier){
-                mod.setFichierCourant((Fichier) itemSelect.getValue());
+            if (itemSelect != null) {
+                if(itemSelect.getValue() instanceof Fichier){
+                    mod.setFichierCourant((Fichier) itemSelect.getValue());
 
+                }
+                if(itemSelect.getValue() instanceof Repertoire){
+                    mod.setFichierCourant(null);
+                }
+                System.out.println(mod.getFichierCourant());
             }
-            if(itemSelect.getValue() instanceof Repertoire){
-                mod.setFichierCourant(null);
-            }
-            System.out.println(mod.getFichierCourant());
+
         }
     }
 }
