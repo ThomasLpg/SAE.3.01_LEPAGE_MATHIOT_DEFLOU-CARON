@@ -1,3 +1,14 @@
 Itération 3 :
 
 Fonctionnalités:
+
+1. Afficher les liensentre les classes du diagrammes (JavaFX)
+
+
+2. masquer certaines classes ou méthodes :
+    - Menu déroulant sur clic droit avec ces fonctionnalités :
+        - Afficher méthodes
+        - Supprimer 
+
+
+3. Remplir les classes de leur données dans l'affichage
