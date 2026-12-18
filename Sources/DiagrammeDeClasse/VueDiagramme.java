@@ -1,12 +1,11 @@
 package DiagrammeDeClasse;
-
-import javafx.scene.control.Separator;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Line;
 import javafx.scene.text.Font;
 import javafx.scene.text.Text;
-import javafx.scene.text.TextAlignment;
+
+import java.util.ArrayList;
 
 public class VueDiagramme extends Pane implements Observateur {
     @Override
@@ -34,6 +33,42 @@ public class VueDiagramme extends Pane implements Observateur {
         separateur2.setStrokeWidth(2);
 
 
+        vb.setUserData(f);
+        vb.setLayoutX(coo[0]);
+        vb.setLayoutY(coo[1]);
+        this.getChildren().add(vb);
+
+        ArrayList<Fleche> listeFleche = m.getListeFleche();
+        for(Fleche fleche : listeFleche){
+            Line line = new Line();
+            
+            line.setStartX(fleche.getCooDepart()[0]);
+            line.setStartY(fleche.getCooDepart()[1]);
+
+            line.setEndX(fleche.getCooArrivee()[0]);
+            line.setEndY(fleche.getCooArrivee()[1]);
+
+            switch (fleche.getTypeLiaison()){
+                case "Heritage" :
+                    line.setStroke(Color.BLACK);
+                    //Trait plein
+                    //Triangle rempli
+                    break;
+                case "Implementation" :
+                    line.setStroke(Color.BLACK);
+                    // Trait pointillé
+                    // Triangle vide
+                    break;
+
+                case "Association" :
+                    line.setStroke(Color.BLACK);
+                    // Trait plein
+                    // Forme en v
+
+            }
+            this.getChildren().add(line);
+        }
+
         vb.getChildren().addAll(sp, separateur1, attributs, separateur2, methodes);
         vb.setBackground(Background.fill(Color.BEIGE));
         vb.setBorder(Border.stroke(Color.BLACK));
@@ -43,10 +78,5 @@ public class VueDiagramme extends Pane implements Observateur {
         separateur1.setEndX(largeur);
         separateur2.setEndX(largeur);
 
-
-        vb.setUserData(f);
-        vb.setLayoutX(coo[0]);
-        vb.setLayoutY(coo[1]);
-        this.getChildren().add(vb);
     }
 }

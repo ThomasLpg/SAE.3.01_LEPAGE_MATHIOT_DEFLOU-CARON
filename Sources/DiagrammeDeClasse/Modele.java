@@ -11,12 +11,13 @@ public class Modele implements Sujet{
     private Repertoire repertoire;
     private Fichier fichierCourant;
     private ArrayList<Fichier> fichiersDiagramme;
-    // fichierClique;
+    private ArrayList<Fleche> listeFleche;
 
     public Modele() throws Exception {
         this.observateurs = new ArrayList<>();
         this.analy = new Analyseur();
         this.fichiersDiagramme = new ArrayList<>();
+        this.listeFleche = new ArrayList<>();
     }
 
     public boolean aFichier(){
@@ -27,6 +28,7 @@ public class Modele implements Sujet{
         this.fichierCourant.setCoordonnees(x, y);
         this.fichiersDiagramme.add(this.fichierCourant);
         this.notifierObservateur();
+        this.dessinerFleches();
     }
 
     public Fichier getFichier(){
@@ -78,6 +80,78 @@ public class Modele implements Sujet{
     @Override
     public void suprimerObservateur(Observateur o) {
         this.observateurs.remove(o);
+    }
+
+    public void ajouterFleche(Fleche f){
+        this.listeFleche.add(f);
+    }
+
+    public void supprimerFleche(Fleche f){
+        this.listeFleche.remove(f);
+    }
+
+    public ArrayList<Fleche> getListeFleche(){
+        return this.listeFleche;
+    }
+
+
+    public void dessinerFleches(){
+        for(Fichier f : this.fichiersDiagramme){
+            Class<?> classMere = f.getClasseMere();
+            Fichier fMere = null;
+            if(classMere != null){
+                String nomMere;
+                nomMere = classMere.getSimpleName();
+                for(Fichier fichier : this.fichiersDiagramme){
+                    if(fichier.getNom().equals(nomMere)){
+                        fMere = fichier;
+                    }
+                }
+                if(fMere!=null){
+                    Fleche flecheMere = new Fleche(f, fMere, "Heritage");
+                    flecheMere.dessiner();
+                    listeFleche.add(flecheMere);
+                }
+            }
+
+            ArrayList<Class<?>> interfaces = f.getInterfaces();
+            for(Class<?> i : interfaces){
+                String nomInterface = i.getSimpleName();
+                Fichier fInterface = null;
+                if(!interfaces.isEmpty()){
+                    for(Fichier fichier : this.fichiersDiagramme){
+                        if(fichier.getNom().equals(nomInterface)){
+                            fInterface = fichier;
+                        }
+                    }
+                    if(fInterface!=null){
+                        Fleche flecheInter = new Fleche(f, fInterface, "Implementation");
+                        flecheInter.dessiner();
+                        listeFleche.add(flecheInter);
+                    }
+                }
+            }
+
+            ArrayList<Class<?>> associations = f.getAssociations();
+            for(Class<?> i : associations){
+                String nomAssos = i.getSimpleName();
+                Fichier fAssos = null;
+                if(!associations.isEmpty()){
+                    for(Fichier fichier : this.fichiersDiagramme){
+                        if(fichier.getNom().equals(nomAssos)){
+                            fAssos = fichier;
+                        }
+                    }
+                    if(fAssos!=null){
+                        Fleche flecheAssoc = new Fleche(f, fAssos, "Association");
+                        flecheAssoc.dessiner();
+                        listeFleche.add(flecheAssoc);
+                    }
+                }
+            }
+        }
+        System.out.println(this.listeFleche.size());
+        this.notifierObservateur();
     }
 
     @Override
