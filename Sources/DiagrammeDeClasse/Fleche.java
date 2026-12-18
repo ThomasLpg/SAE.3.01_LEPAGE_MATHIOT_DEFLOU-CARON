@@ -50,11 +50,24 @@ public class Fleche {
         line.setEndX(this.cooArrivee[0]);
         line.setEndY(this.cooArrivee[1]);
 
+
+        double cAngleAdjacentClasse = this.cooArrivee[1] - this.cooDepart[1];
+        double angleHypothenusClass = cAngleAdjacentClasse / cooArrivee[0] - cooDepart[0];
+
+        double angle = Math.asin(angleHypothenusClass);
+
+        double angleFinale = 90 - angle;
+
+
         switch (this.typeLiaison){
             case "Heritage" :
                 line.setStroke(Color.BLACK);
+                Polygon triangleRempli = new Polygon(
+                        this.cooArrivee[0], this.cooArrivee[1]
+
+                );
                 composants.add(line);
-                //Triangle rempli
+
                 break;
             case "Implementation" :
                 line.setStroke(Color.BLACK);
