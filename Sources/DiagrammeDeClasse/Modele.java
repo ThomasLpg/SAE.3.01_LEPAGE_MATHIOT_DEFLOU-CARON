@@ -10,6 +10,7 @@ public class Modele implements Sujet{
     private ArrayList<Observateur> observateurs;
     private Repertoire repertoire;
     private Fichier fichierCourant;
+    private Fichier fichierSelect;
     private ArrayList<Fichier> fichiersDiagramme;
     private ArrayList<Fleche> listeFleche;
 
@@ -51,6 +52,15 @@ public class Modele implements Sujet{
 
         this.notifierObservateur();
     }
+
+    public void setFichierSelect(Fichier f){
+        this.fichierSelect = f;
+    }
+
+    public Fichier getFichierSlect() {
+        return this.fichierSelect;
+    }
+
 
     public void setCheminPackage(String c){
         this.cheminPackage = c;

@@ -34,6 +34,8 @@ public class VueDiagramme extends Pane implements Observateur {
 
 
         vb.setUserData(f);
+        ControleurSelection cs = new ControleurSelection(m);
+        vb.setOnMouseClicked(cs);
         vb.setLayoutX(coo[0]);
         vb.setLayoutY(coo[1]);
         this.getChildren().add(vb);
