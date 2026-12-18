@@ -12,6 +12,7 @@ public class Fichier extends FileComposite{
     private ArrayList<Class<?>> interfaces;
     private ArrayList<Class<?>> associations;
     private double x, y;
+    // strategieDisplay
 
     public Fichier(File f){
         attributs = new ArrayList<>();
@@ -97,5 +98,52 @@ public class Fichier extends FileComposite{
     public void setCoordonnees(double x, double y){
         this.x = x;
         this.y = y;
+    }
+
+    public String attributsFormatDiagramme(){
+        String affichage = "";
+        for (Field at : this.attributs){
+            affichage += Modifier.toString(at.getModifiers()) + " ";
+            affichage += at.getType().getSimpleName() + " ";
+            affichage += at.getName() + "\n";
+        }
+        return affichage;
+    }
+    public String methodesFormatDiagramme(){
+        String affichage = "";
+        for (Method mt : this.methodes){
+            affichage += Modifier.toString(mt.getModifiers()) + " ";
+            affichage += mt.getReturnType().getSimpleName() + " ";
+            affichage += mt.getName() + "(";
+            Parameter[] p = mt.getParameters();
+            for (int i = 0 ; i < p.length ; i++){
+                affichage += p[i].getType().getSimpleName();
+                if (i < p.length-1){
+                    affichage += ", ";
+                }
+            }
+            affichage += ")\n";
+
+        }
+        return affichage;
+    }
+    public String constructeursFormatDiagramme(){
+        String affichage = "";
+
+        for (Constructor c : this.constructeurs){
+            affichage += Modifier.toString(c.getModifiers()) + " ";
+            affichage += this.getNom() + "(";
+            Parameter[] p = c.getParameters();
+            for (int i = 0 ; i < p.length ; i++){
+                affichage += p[i].getType().getSimpleName();
+                if (i < p.length-1){
+                } else {
+                    affichage += ", ";
+                }
+            }
+            affichage += ")\n";
+        }
+
+        return affichage;
     }
 }

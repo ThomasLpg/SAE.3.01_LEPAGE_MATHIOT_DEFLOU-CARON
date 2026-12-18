@@ -10,10 +10,13 @@ public class Modele implements Sujet{
     private ArrayList<Observateur> observateurs;
     private Repertoire repertoire;
     private Fichier fichierCourant;
+    private ArrayList<Fichier> fichiersDiagramme;
+    // fichierClique;
 
     public Modele() throws Exception {
         this.observateurs = new ArrayList<>();
         this.analy = new Analyseur();
+        this.fichiersDiagramme = new ArrayList<>();
     }
 
     public boolean aFichier(){
@@ -22,6 +25,7 @@ public class Modele implements Sujet{
 
     public void ajouterVueFichier(double x, double y){
         this.fichierCourant.setCoordonnees(x, y);
+        this.fichiersDiagramme.add(this.fichierCourant);
         this.notifierObservateur();
     }
 
