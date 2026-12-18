@@ -150,7 +150,6 @@ public class Modele implements Sujet{
                 }
             }
         }
-        System.out.println(this.listeFleche.size());
         this.notifierObservateur();
     }
 

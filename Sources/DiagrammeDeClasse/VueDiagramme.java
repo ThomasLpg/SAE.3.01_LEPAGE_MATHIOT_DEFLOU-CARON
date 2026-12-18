@@ -2,6 +2,7 @@ package DiagrammeDeClasse;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Line;
+import javafx.scene.shape.Shape;
 import javafx.scene.text.Font;
 import javafx.scene.text.Text;
 
@@ -14,7 +15,7 @@ public class VueDiagramme extends Pane implements Observateur {
         Fichier f = m.getFichier();
         double[] coo = f.getCoordonnees();
 
-        VBox vb = new VBox();;
+        VBox vb = new VBox();
         StackPane sp = new StackPane();
         Text nomFichier = new Text(f.getNom());
         nomFichier.setFont(Font.font(20));
@@ -40,33 +41,9 @@ public class VueDiagramme extends Pane implements Observateur {
 
         ArrayList<Fleche> listeFleche = m.getListeFleche();
         for(Fleche fleche : listeFleche){
-            Line line = new Line();
-            
-            line.setStartX(fleche.getCooDepart()[0]);
-            line.setStartY(fleche.getCooDepart()[1]);
-
-            line.setEndX(fleche.getCooArrivee()[0]);
-            line.setEndY(fleche.getCooArrivee()[1]);
-
-            switch (fleche.getTypeLiaison()){
-                case "Heritage" :
-                    line.setStroke(Color.BLACK);
-                    //Trait plein
-                    //Triangle rempli
-                    break;
-                case "Implementation" :
-                    line.setStroke(Color.BLACK);
-                    // Trait pointillé
-                    // Triangle vide
-                    break;
-
-                case "Association" :
-                    line.setStroke(Color.BLACK);
-                    // Trait plein
-                    // Forme en v
-
+            for(Shape composant : fleche.getFleche()){
+                this.getChildren().add(composant);
             }
-            this.getChildren().add(line);
         }
 
         vb.getChildren().addAll(sp, separateur1, attributs, separateur2, methodes);
